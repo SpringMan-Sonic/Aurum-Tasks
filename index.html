@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aurum Tasks — Gold & Black Kanban + Pomodoro</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <nav class="nav">
+      <div class="brand">
+        <div class="logo"></div>
+        <span>Aurum Tasks</span>
+        <span class="tiny" style="margin-left:6px">Gold & Black Kanban</span>
+      </div>
+      <div class="actions">
+        <button class="btn" id="exportBtn">Export</button>
+        <label class="btn secondary" for="importFile">Import
+          <input id="importFile" type="file" accept="application/json" hidden />
+        </label>
+        <span class="kbd">Ctrl</span><span class="tiny">+</span><span class="kbd">Enter</span>
+      </div>
+    </nav>
+
+    <div class="toolbar">
+      <div class="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input id="q" type="text" placeholder="Search tasks..." />
+      </div>
+      <div class="filters">
+        <select id="fPriority">
+          <option value="">All priorities</option>
+          <option value="high">High</option>
+          <option value="medium">Medium</option>
+          <option value="low">Low</option>
+        </select>
+        <select id="fDue">
+          <option value="">Any due date</option>
+          <option value="overdue">Overdue</option>
+          <option value="today">Due today</option>
+          <option value="week">Due this week</option>
+        </select>
+      </div>
+    </div>
+
+    <section class="composer">
+      <input id="title" type="text" placeholder="Task title" />
+      <input id="tags" type="text" placeholder="Tags" />
+      <input id="due" type="date" />
+      <select id="priority">
+        <option value="high">High</option>
+        <option value="medium" selected>Medium</option>
+        <option value="low">Low</option>
+      </select>
+      <button class="btn" id="addBtn">Add Task</button>
+      <textarea id="desc" placeholder="Description"></textarea>
+    </section>
+
+    <section class="board">
+      <div class="col" data-status="todo">
+        <h3>Backlog <span class="badge" id="cTodo">0</span></h3>
+        <div class="dropzone" id="todo"></div>
+      </div>
+      <div class="col" data-status="doing">
+        <h3>In Progress <span class="badge" id="cDoing">0</span></h3>
+        <div class="dropzone" id="doing"></div>
+      </div>
+      <div class="col" data-status="done">
+        <h3>Done <span class="badge" id="cDone">0</span></h3>
+        <div class="dropzone" id="done"></div>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div class="stat"><div class="tiny">Total</div><div class="k" id="sTotal">0</div></div>
+      <div class="stat"><div class="tiny">Completed</div><div class="k" id="sDone">0</div></div>
+      <div class="stat"><div class="tiny">Overdue</div><div class="k" id="sOver">0</div></div>
+      <div class="stat"><div class="tiny">Completion</div><div class="progress"><div id="progressBar"></div></div></div>
+    </section>
+
+    <section class="pomodoro">
+      <div class="circle">
+        <svg width="120" height="120">
+          <circle class="track" cx="60" cy="60" r="54" stroke-width="10" fill="none" />
+          <circle class="progress" id="pomoProgress" cx="60" cy="60" r="54" stroke-width="10" fill="none" />
+        </svg>
+        <div class="time" id="pomoTime">25:00</div>
+      </div>
+      <div class="controls">
+        <button class="btn" id="pomoStart">Start</button>
+        <button class="btn secondary" id="pomoPause">Pause</button>
+        <button class="btn secondary" id="pomoReset">Reset</button>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div><strong>Aurum Tasks</strong> — Gold & Black Kanban + Pomodoro</div>
+      <div class="tiny">Tips: Drag cards • Ctrl+Enter to add • Pomodoro cycles 25/5</div>
+    </footer>
+  </div>
+
+  <template id="cardTpl">
+    <article class="card" draggable="true">
+      <div class="ops">
+        <button class="iconbtn" data-op="edit">✎</button>
+        <button class="iconbtn" data-op="del">✕</button>
+      </div>
+      <div class="title"></div>
+      <div class="desc"></div>
+      <div class="meta"></div>
+    </article>
+  </template>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

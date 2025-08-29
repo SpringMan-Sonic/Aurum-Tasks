@@ -1,0 +1,52 @@
+:root{
+  --bg:#0b0b0e; --bg-elev:#111117; --panel:#0d0d12;
+  --gold:#d4af37; --gold-soft:#c7a233; --gold-dim:#a88a2f;
+  --text:#f5f5f7; --muted:#b3b3b7; --danger:#ff6b6b; --ok:#38d39f; --warn:#ffb84d;
+  --shadow: 0 10px 30px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.03);
+  --ring: 0 0 0 2px rgba(212,175,55,.35), 0 0 40px rgba(212,175,55,.15);
+  --radius: 16px;
+}
+html,body{height:100%; background: var(--bg); color:var(--text); font-family:Inter, sans-serif;}
+*{box-sizing:border-box}
+.app{max-width:1200px; margin:0 auto; padding:24px; display:grid; gap:18px}
+.nav{display:flex; justify-content:space-between; padding:14px 18px; border-radius:var(--radius); background:linear-gradient(145deg, rgba(212,175,55,.18), rgba(212,175,55,.03)); box-shadow:var(--shadow)}
+.brand{display:flex; align-items:center; gap:12px; font-weight:800}
+.logo{width:34px; height:34px; border-radius:50%; background:linear-gradient(135deg, var(--gold), var(--gold-dim))}
+.actions{display:flex; gap:8px; align-items:center}
+.btn{border:none; padding:10px 14px; border-radius:12px; color:#0b0b0e; background:linear-gradient(135deg, var(--gold), var(--gold-soft)); font-weight:700; cursor:pointer}
+.btn.secondary{background:transparent; color:var(--text); border:1px solid rgba(212,175,55,.35)}
+.kbd{border:1px solid rgba(255,255,255,.12); padding:.1rem .4rem; border-radius:8px; font-size:.8rem; color:var(--muted)}
+.toolbar{display:grid; grid-template-columns: 1fr auto auto; gap:12px}
+.search{display:flex; gap:10px; align-items:center; background:var(--panel); padding:10px; border-radius:12px}
+.search input{flex:1; background:transparent; border:none; outline:none; color:var(--text)}
+.filters{display:flex; gap:10px}
+select,input,textarea{background:#0f0f15; border:1px solid rgba(212,175,55,.25); color:var(--text); padding:10px; border-radius:10px}
+.composer{display:grid; gap:12px; grid-template-columns: 1.2fr .9fr .6fr .5fr auto; align-items:end; background:var(--panel); padding:14px; border-radius:14px}
+.composer textarea{grid-column:1/-1; height:74px}
+.board{display:grid; gap:14px; grid-template-columns:repeat(3,1fr)}
+.col{background:var(--panel); border:1px solid rgba(212,175,55,.2); border-radius:16px; padding:12px; display:flex; flex-direction:column}
+.dropzone{flex:1; display:grid; gap:10px; align-content:start}
+.card{background:#121219; border:1px solid rgba(212,175,55,.25); border-radius:14px; padding:12px; box-shadow:var(--shadow); cursor:grab; position:relative}
+.card .title{font-weight:700; margin-bottom:6px}
+.meta{display:flex; gap:8px; flex-wrap:wrap; font-size:.8rem}
+.pill{border:1px solid rgba(255,255,255,.12); padding:.15rem .45rem; border-radius:999px}
+.pill.prio-high{color:#ff8b8b}
+.pill.prio-med{color:var(--warn)}
+.pill.prio-low{color:var(--ok)}
+.card .ops{display:flex; gap:8px; position:absolute; top:10px; right:10px}
+.iconbtn{background:transparent; border:1px solid rgba(212,175,55,.3); width:30px; height:30px; border-radius:10px; cursor:pointer}
+.stats{display:grid; grid-template-columns:repeat(4,1fr); gap:12px}
+.stat{background:var(--panel); border:1px solid rgba(212,175,55,.22); border-radius:14px; padding:14px}
+.stat .k{font-size:1.4rem; font-weight:800}
+.progress{height:10px; background:#111; border:1px solid rgba(212,175,55,.25); border-radius:999px; overflow:hidden}
+.progress>div{height:100%; background:linear-gradient(90deg, var(--gold), #f7dc6f); width:0%}
+.footer{opacity:.8; font-size:.9rem; display:flex; justify-content:space-between; border-top:1px dashed rgba(212,175,55,.25); padding-top:12px}
+.tiny{font-size:.8rem; color:var(--muted)}
+.drag-over{outline:2px dashed var(--gold); outline-offset:6px}
+.pomodoro{display:flex; flex-direction:column; align-items:center; gap:12px; background:var(--panel); border:1px solid rgba(212,175,55,.25); border-radius:16px; padding:20px; max-width:300px; margin:0 auto}
+.pomodoro .circle{position:relative; width:120px; height:120px}
+.pomodoro svg{transform:rotate(-90deg)}
+.pomodoro .track{stroke:rgba(212,175,55,.25)}
+.pomodoro .progress{stroke:var(--gold); stroke-linecap:round; stroke-dasharray:339.292; stroke-dashoffset:339.292; transition:stroke-dashoffset 1s linear}
+.pomodoro .time{position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); font-size:1.4rem; font-weight:700; color:var(--gold)}
+.pomodoro .controls{display:flex; gap:8px}
